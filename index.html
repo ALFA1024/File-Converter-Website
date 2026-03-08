@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Converter - Convert Any File Format</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>🔄 File Converter</h1>
+            <p>Convert files between different formats instantly</p>
+        </header>
+
+        <main>
+            <!-- File Type Selection -->
+            <section class="file-type-selector">
+                <h2>Select Conversion Type</h2>
+                <div class="type-buttons">
+                    <button class="type-btn active" data-type="image">
+                        <span class="icon">🖼️</span>
+                        <span>Image</span>
+                    </button>
+                    <button class="type-btn" data-type="document">
+                        <span class="icon">📄</span>
+                        <span>Document</span>
+                    </button>
+                    <button class="type-btn" data-type="audio">
+                        <span class="icon">🎵</span>
+                        <span>Audio</span>
+                    </button>
+                    <button class="type-btn" data-type="video">
+                        <span class="icon">🎬</span>
+                        <span>Video</span>
+                    </button>
+                    <button class="type-btn" data-type="code">
+                        <span class="icon">💻</span>
+                        <span>Code</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Upload Area -->
+            <section class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <h3>Drag and drop your file here</h3>
+                    <p>or</p>
+                    <input type="file" id="fileInput" hidden>
+                    <button id="browseBtn" class="browse-btn">Browse Files</button>
+                    <p class="file-info">Maximum file size: 100MB</p>
+                </div>
+            </section>
+
+            <!-- Format Selection -->
+            <section class="format-section" id="formatSection" style="display: none;">
+                <div class="format-group">
+                    <label for="inputFormat">From Format:</label>
+                    <select id="inputFormat" class="format-select">
+                        <option value="">Select input format</option>
+                    </select>
+                </div>
+
+                <div class="arrow">→</div>
+
+                <div class="format-group">
+                    <label for="outputFormat">To Format:</label>
+                    <select id="outputFormat" class="format-select">
+                        <option value="">Select output format</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Convert Button -->
+            <section class="action-section" id="actionSection" style="display: none;">
+                <button id="convertBtn" class="convert-btn" disabled>Convert File</button>
+            </section>
+
+            <!-- Progress -->
+            <section class="progress-section" id="progressSection" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p id="progressText">Processing...</p>
+            </section>
+
+            <!-- Results -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="result-card">
+                    <h3>✓ Conversion Complete!</h3>
+                    <div class="file-details">
+                        <p><strong>Original:</strong> <span id="origFileName"></span></p>
+                        <p><strong>Converted:</strong> <span id="convertedFileName"></span></p>
+                        <p><strong>Size:</strong> <span id="convertedFileSize"></span></p>
+                    </div>
+                    <button id="downloadBtn" class="download-btn">⬇️ Download</button>
+                    <button id="convertAnotherBtn" class="convert-another-btn">Convert Another File</button>
+                </div>
+            </section>
+
+            <!-- Error Message -->
+            <section id="errorSection" style="display: none;">
+                <div class="error-card">
+                    <h3>⚠️ Error</h3>
+                    <p id="errorMessage"></p>
+                    <button id="errorCloseBtn" class="error-close-btn">Try Again</button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>File Converter © 2026 | Fast, Secure, and Free</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
